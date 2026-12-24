@@ -1,0 +1,27 @@
+name: 'Zerops Actions'
+description: 'Actions for Seamless Deployments to Zerops.'
+author: 'zeropsio'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
+inputs:
+  service-id:
+    description: 'The service ID'
+    required: true
+  access-token:
+    description: 'The access token'
+    required: true
+  zcli-version:
+    description:
+      'The zcli version to install, for example v1.1.5. The latest release if
+      empty.'
+    required: false
+
+outputs:
+  success-message:
+    description: 'successful deployment'
+
+branding:
+  icon: 'upload-cloud'
+  color: 'green'

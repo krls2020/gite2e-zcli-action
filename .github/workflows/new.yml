@@ -1,0 +1,45 @@
+name: new
+on:
+  workflow_dispatch:
+jobs:
+  latest-first:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/zerops
+        with:
+          access-token: ${{ secrets.ZEROPS_TOKEN }}
+          service-id: sPFFsiuCTAymGAVP6MQ7kA
+      - run: zcli version
+  latest-again:
+    runs-on: ubuntu-latest
+    needs: latest-first
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/zerops
+        with:
+          access-token: ${{ secrets.ZEROPS_TOKEN }}
+          service-id: sPFFsiuCTAymGAVP6MQ7kA
+      - run: zcli version
+  pinned-get:
+    runs-on: ubuntu-latest
+    needs: latest-again
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/zerops
+        with:
+          access-token: ${{ secrets.ZEROPS_TOKEN }}
+          service-id: sPFFsiuCTAymGAVP6MQ7kA
+          zcli-version: v1.0.47
+      - run: zcli version
+  pinned-github:
+    runs-on: ubuntu-latest
+    needs: pinned-get
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/zerops
+        with:
+          access-token: ${{ secrets.ZEROPS_TOKEN }}
+          service-id: sPFFsiuCTAymGAVP6MQ7kA
+          zcli-version: v1.0.40
+      - run: zcli version
